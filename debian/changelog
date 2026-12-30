@@ -1,4 +1,4 @@
-io.elementary.terminal-ghostty (8.1.0) noble; urgency=medium
+pantheon-terminal-ghostty (8.1.0) noble; urgency=medium
 
   * Placeholder: CI writes the real entry (8.1.0+ghostty.git<date>.<sha>)
     before each build.

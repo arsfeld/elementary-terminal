@@ -18,13 +18,13 @@
 >
 > - **Install on elementary OS 8** from the signed apt repo at
 >   [arsfeld.github.io/pantheon-extras](https://arsfeld.github.io/pantheon-extras), which replaces
->   elementary's `io.elementary.terminal` with `io.elementary.terminal-ghostty`:
+>   elementary's `io.elementary.terminal` with `pantheon-terminal-ghostty`:
 >
 >   ```sh
 >   sudo curl -fsSLo /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
 >   echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" \
 >     | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
->   sudo apt update && sudo apt install io.elementary.terminal-ghostty
+>   sudo apt update && sudo apt install pantheon-terminal-ghostty
 >   ```
 >
 >   `sudo apt install io.elementary.terminal` goes back to elementary's.

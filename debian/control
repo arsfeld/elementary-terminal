@@ -1,4 +1,4 @@
-Source: io.elementary.terminal-ghostty
+Source: pantheon-terminal-ghostty
 Section: x11
 Priority: optional
 Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
@@ -21,11 +21,13 @@ Vcs-Git: https://github.com/arsfeld/elementary-terminal.git -b libghostty-gtk
 Vcs-Browser: https://github.com/arsfeld/elementary-terminal/tree/libghostty-gtk
 Rules-Requires-Root: no
 
-Package: io.elementary.terminal-ghostty
+# Not pantheon-terminal: elementary still ships a transitional package by that name.
+Package: pantheon-terminal-ghostty
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}
+Breaks: io.elementary.terminal-ghostty (<< ${source:Version})
 Conflicts: io.elementary.terminal, pantheon-terminal
-Replaces: io.elementary.terminal, pantheon-terminal
+Replaces: io.elementary.terminal, pantheon-terminal, io.elementary.terminal-ghostty (<< ${source:Version})
 Provides: io.elementary.terminal, x-terminal-emulator
 Description: elementary Terminal on Ghostty's terminal engine
  elementary's Terminal with VTE replaced by libghostty-gtk, a GTK4 terminal
@@ -33,3 +35,11 @@ Description: elementary Terminal on Ghostty's terminal engine
  the engine underneath is Ghostty's.
  .
  It replaces io.elementary.terminal, and satisfies what depends on it.
+
+Package: io.elementary.terminal-ghostty
+Architecture: all
+Section: oldlibs
+Depends: pantheon-terminal-ghostty (>= ${source:Version}), ${misc:Depends}
+Description: transitional package for pantheon-terminal-ghostty
+ The package is now called pantheon-terminal-ghostty. This one only pulls it in, and can be
+ removed.
